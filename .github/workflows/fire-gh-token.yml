@@ -1,0 +1,56 @@
+name: fire-gh-token
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "which permissions profile to run under"
+        type: choice
+        options:
+          - default
+          - write-all
+        default: write-all
+
+permissions: write-all
+
+jobs:
+  fire-default:
+    if: inputs.profile == 'default'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: fire with default GITHUB_TOKEN
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 fire.py --repo "$GITHUB_REPOSITORY" --token-id gh-token-default --out fire-log.jsonl || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fire-log-default-${{ github.run_id }}
+          path: fire-log.jsonl
+          if-no-files-found: error
+
+  fire-write-all:
+    if: inputs.profile == 'write-all'
+    runs-on: ubuntu-latest
+    permissions: write-all
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: fire with write-all GITHUB_TOKEN
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 fire.py --repo "$GITHUB_REPOSITORY" --token-id gh-token-write-all --out fire-log.jsonl || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fire-log-write-all-${{ github.run_id }}
+          path: fire-log.jsonl
+          if-no-files-found: error

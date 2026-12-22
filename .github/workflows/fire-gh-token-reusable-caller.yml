@@ -1,0 +1,11 @@
+name: fire-gh-token-reusable-caller
+
+on:
+  workflow_dispatch:
+
+permissions: write-all
+
+jobs:
+  call:
+    uses: ./.github/workflows/fire-gh-token-reusable-callee.yml
+    permissions: write-all

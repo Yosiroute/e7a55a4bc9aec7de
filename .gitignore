@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+fire-log*.jsonl
+matrix.json
+.venv/
+.keepalive

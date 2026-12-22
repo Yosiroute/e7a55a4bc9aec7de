@@ -1,0 +1,35 @@
+# Event × action matrix. Each entry = one listener workflow + at least one fire call.
+events:
+  - {id: push,                      event: push,                   types: []}
+  - {id: issues-opened,             event: issues,                 types: [opened]}
+  - {id: issues-closed,             event: issues,                 types: [closed]}
+  - {id: issues-labeled,            event: issues,                 types: [labeled]}
+  - {id: issue_comment-created,     event: issue_comment,          types: [created]}
+  - {id: pr-opened,                 event: pull_request,           types: [opened]}
+  - {id: pr-synchronize,            event: pull_request,           types: [synchronize]}
+  - {id: pr-closed,                 event: pull_request,           types: [closed]}
+  - {id: pr-merged,                 event: pull_request,           types: [closed]}
+  - {id: pr-review-submitted,       event: pull_request_review,    types: [submitted]}
+  - {id: pr-review-comment,         event: pull_request_review_comment, types: [created]}
+  - {id: release-published,         event: release,                types: [published]}
+  - {id: release-created,           event: release,                types: [created]}
+  - {id: create-branch,             event: create,                 types: []}
+  - {id: delete-branch,             event: delete,                 types: []}
+  - {id: label-created,             event: label,                  types: [created]}
+  - {id: milestone-created,         event: milestone,              types: [created]}
+  - {id: deployment-created,        event: deployment,             types: []}
+  - {id: deployment_status-created, event: deployment_status,      types: []}
+  - {id: status,                    event: status,                 types: []}
+  - {id: check_run-created,         event: check_run,              types: [created]}
+  - {id: check_suite-requested,     event: check_suite,            types: [requested]}
+  - {id: discussion-created,        event: discussion,             types: [created]}
+  - {id: discussion_comment-created, event: discussion_comment,    types: [created]}
+  - {id: workflow_run,              event: workflow_run,           types: [completed]}
+  - {id: page_build,                event: page_build,             types: []}
+  - {id: registry_package-published, event: registry_package,      types: [published]}
+  - {id: merge_group,               event: merge_group,            types: [checks_requested]}
+  - {id: fork,                      event: fork,                   types: []}
+  - {id: watch-started,             event: watch,                  types: [started]}
+  - {id: gollum,                    event: gollum,                 types: []}
+  - {id: workflow_dispatch,         event: workflow_dispatch,      types: []}
+  - {id: repository_dispatch,       event: repository_dispatch,    types: [probe]}
